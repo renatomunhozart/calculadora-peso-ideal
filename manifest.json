@@ -1,0 +1,9 @@
+{
+  "name": "Calc Peso Ideal",
+  "short_name": "PesoIdeal",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#1976d2",
+  "icons": []
+}

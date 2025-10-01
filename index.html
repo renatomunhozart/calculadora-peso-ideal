@@ -1,34 +1,45 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Calculadora de Peso Ideal</title>
-  <link rel="stylesheet" href="styles.css">
-  <link rel="manifest" href="manifest.json">
-  <meta name="theme-color" content="#007BFF">
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#007BFF" />
 </head>
 <body>
   <div class="container">
     <h1>Calculadora de Peso Ideal</h1>
-    
-    <label for="altura">Altura (cm):</label>
-    <input type="number" id="altura" placeholder="Ex: 170">
+    <p class="subtitle">IMC (OMS) e estimativas clássicas — uso informativo</p>
 
-    <label for="peso">Peso (kg):</label>
-    <input type="number" id="peso" placeholder="Ex: 70">
+    <label for="altura">Altura (cm)</label>
+    <input id="altura" type="number" placeholder="Ex: 170" min="50" max="300" step="0.1">
 
-    <button onclick="calcular()">Calcular</button>
+    <label for="peso">Peso atual (kg)</label>
+    <input id="peso" type="number" placeholder="Ex: 70" min="0" step="0.1">
 
-    <div id="resultado" class="resultado">
+    <label for="sex">Sexo</label>
+    <select id="sex">
+      <option value="male">Masculino</option>
+      <option value="female">Feminino</option>
+    </select>
+
+    <button id="calcBtn">Calcular</button>
+
+    <div id="results" class="resultado" aria-live="polite">
       O resultado aparecerá aqui.
     </div>
+
+    <footer class="notice">
+      <small>Informativo — não substitui avaliação de profissional de saúde.</small>
+    </footer>
   </div>
 
   <script src="app.js"></script>
   <script>
     if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('service-worker.js');
+      navigator.serviceWorker.register('service-worker.js').catch(()=>{});
     }
   </script>
 </body>

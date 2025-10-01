@@ -1,25 +1,33 @@
-function calcular() {
-    const altura = parseFloat(document.getElementById('altura').value) / 100;
-    const peso = parseFloat(document.getElementById('peso').value);
-    const resultado = document.getElementById('resultado');
+function toNumber(v){return v===''?null:parseFloat(v)}
+function fmt(n, d=1){return (n===null||isNaN(n))?'—':Number(n).toFixed(d)}
 
-    if (!altura || !peso) {
-        resultado.innerHTML = "Por favor, preencha todos os campos.";
-        return;
-    }
+// Calculations
+function calcBMI(weight, heightCm){ if(!weight) return null; const h = heightCm/100; return weight/(h*h) }
+function weightRangeFromBMI(heightCm){ const h = heightCm/100; return {min:18.5*h*h, max:24.9*h*h} }
+function inchesOverFiveFeet(hCm){ return (hCm - 152.4)/2.54 }
+function devineIBW(hCm, sex){ const inOver = inchesOverFiveFeet(hCm); return (sex==='male') ? (50 + 2.3*inOver) : (45.5 + 2.3*inOver) }
+function ibwBMI22(hCm){ const h = hCm/100; return 22*h*h }
 
-    const imc = peso / (altura * altura);
-    let classificacao = "";
+document.getElementById('calcBtn').addEventListener('click', () => {
+  const height = toNumber(document.getElementById('altura').value);
+  const weight = toNumber(document.getElementById('peso').value);
+  const sex = document.getElementById('sex').value;
+  const out = document.getElementById('results');
 
-    if (imc < 18.5) classificacao = "Abaixo do peso";
-    else if (imc < 24.9) classificacao = "Peso normal";
-    else if (imc < 29.9) classificacao = "Sobrepeso";
-    else classificacao = "Obesidade";
+  if(!height){ out.innerHTML = 'Informe a altura (cm).'; return; }
 
-    const pesoIdeal = (22 * altura * altura).toFixed(1);
+  const bmi = calcBMI(weight, height);
+  const bmiCat = (bmi===null)?'Peso não informado':(bmi<18.5?'Magreza (<18.5)':(bmi<25?'Normal (18.5–24.9)':(bmi<30?'Sobrepeso (25–29.9)':'Obesidade (≥30)')));
 
-    resultado.innerHTML = `
-        Seu IMC é <b>${imc.toFixed(1)}</b> (${classificacao}).<br>
-        Peso ideal estimado: <b>${pesoIdeal} kg</b>.
-    `;
-}
+  const range = weightRangeFromBMI(height);
+  const devine = devineIBW(height, sex);
+  const b22 = ibwBMI22(height);
+
+  out.innerHTML = `
+    <strong>IMC:</strong> ${fmt(bmi,1)} — ${bmiCat} <br>
+    <strong>Intervalo normal (BMI 18.5–24.9):</strong> ${fmt(range.min,1)} kg — ${fmt(range.max,1)} kg<br><br>
+    <strong>Pesos estimados:</strong><br>
+    • Devine: ${fmt(devine,1)} kg<br>
+    • IBW (BMI=22): ${fmt(b22,1)} kg
+  `;
+});
